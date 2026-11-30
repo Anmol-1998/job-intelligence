@@ -1,0 +1,14 @@
+.env
+.venv/
+.venv-failed-system-python/
+.deps/
+__pycache__/
+.pytest_cache/
+backups/
+exports/*.csv
+*.egg-info/
+*.pyc
+
+# Personal notes, not published
+CODEX_CRAWLER_SESSION_HANDOFF.md
+docs/product/learning-stack-transition-policy.md

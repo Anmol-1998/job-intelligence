@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Application timeline · Job Intelligence{% endblock %}
+{% block content %}
+<a href="/ui/applications" class="small text-decoration-none">← Applications</a>
+<h1 class="page-title h2 mt-2">{{ job.title }}</h1>
+<p class="text-secondary">{{ company.name }} · {{ application.status }}</p>
+<div class="row g-4">
+  <div class="col-xl-7"><div class="card"><div class="card-header bg-white"><strong>Timeline</strong></div><div class="list-group list-group-flush">
+    {% for event in events %}<div class="list-group-item py-3"><div class="d-flex justify-content-between"><strong>{{ event.event_type|replace('_',' ') }}</strong><span class="small text-secondary">{{ event.occurred_at.strftime('%d %b %Y %H:%M') }}</span></div><div class="text-secondary">{{ event.details or 'No details' }}</div></div>{% else %}<div class="p-5 text-center text-secondary">No events yet.</div>{% endfor %}
+  </div></div></div>
+  <div class="col-xl-5"><div class="card"><div class="card-header bg-white"><strong>Add timeline event</strong></div><div class="card-body"><form method="post" action="/ui/applications/{{ application.id }}/events"><label class="form-label">Event</label><select class="form-select mb-3" name="event_type"><option>FOLLOW_UP</option><option>ASSESSMENT</option><option>INTERVIEW</option><option>RECRUITER_CONTACT</option><option>NOTE</option></select><label class="form-label">Details</label><textarea class="form-control mb-3" name="details" rows="4"></textarea><button class="btn btn-primary w-100">Add event</button></form></div></div></div>
+</div>
+{% endblock %}

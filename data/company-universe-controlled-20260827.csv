@@ -1,0 +1,9 @@
+company_key,company,ats_provider,ats_tenant,provenance_url,verification_method,verified_at_utc,canonical_careers_url,priority
+doordash-india,DoorDash India,greenhouse,doordashindia,https://boards-api.greenhouse.io/v1/boards/doordashindia/jobs?content=true,PUBLIC_ATS_API,2026-08-27T14:53:05Z,https://job-boards.greenhouse.io/doordashindia,HIGH
+miq-digital,MiQ Digital,greenhouse,miqdigital,https://boards-api.greenhouse.io/v1/boards/miqdigital/jobs?content=true,PUBLIC_ATS_API,2026-08-27T14:53:05Z,https://job-boards.greenhouse.io/miqdigital,HIGH
+project44,project44,greenhouse,project44,https://boards-api.greenhouse.io/v1/boards/project44/jobs?content=true,PUBLIC_ATS_API,2026-08-27T14:53:06Z,https://job-boards.greenhouse.io/project44,HIGH
+goguardian,GoGuardian,greenhouse,goguardian,https://boards-api.greenhouse.io/v1/boards/goguardian/jobs?content=true,PUBLIC_ATS_API,2026-08-27T14:53:06Z,https://job-boards.greenhouse.io/goguardian,HIGH
+appian,Appian,greenhouse,appian,https://boards-api.greenhouse.io/v1/boards/appian/jobs?content=true,PUBLIC_ATS_API,2026-08-27T14:53:06Z,https://job-boards.greenhouse.io/appian,HIGH
+socure,Socure,ashby,socure,https://jobs.ashbyhq.com/socure,OFFICIAL_CAREERS_PAGE,2026-08-27T15:10:00Z,https://jobs.ashbyhq.com/socure,HIGH
+bosch-group,Bosch Group,smartrecruiters,BoschGroup,https://jobs.smartrecruiters.com/BoschGroup,OFFICIAL_CAREERS_PAGE,2026-08-27T15:10:00Z,https://jobs.smartrecruiters.com/BoschGroup,HIGH
+anlatan,Anlatan,lever,Anlatan,https://jobs.lever.co/Anlatan,OFFICIAL_CAREERS_PAGE,2026-08-27T15:10:00Z,https://jobs.lever.co/Anlatan,MEDIUM

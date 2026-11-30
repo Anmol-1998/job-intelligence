@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Companies · Job Intelligence{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-end mb-4">
+  <div><div class="eyebrow">Source governance</div><h1 class="page-title mb-1">Company universe</h1><p class="text-secondary mb-0">Every ATS tenant must have explicit provenance.</p></div>
+  <a class="btn btn-outline-primary" href="/ui/discovery">Discovery coverage</a>
+</div>
+<div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Company</th><th>ATS identity</th><th>Evidence</th><th>Verified</th><th>Queue</th></tr></thead>
+<tbody>{% for company,source,item in rows %}<tr>
+<td><strong>{{ company_display_name(company.name, company.careers_url or '') }}</strong><div class="small text-secondary">{{ company.company_key or 'No key' }}</div></td>
+<td>{{ source.ats_provider if source else '—' }}<div class="mono text-secondary">{{ source.ats_tenant if source else '' }}</div></td>
+<td>{% if source %}<a href="{{ source.provenance_url }}" target="_blank" rel="noopener">{{ source.verification_method|replace('_',' ')|title }}</a>{% else %}<span class="text-warning">Legacy / unsourced</span>{% endif %}</td>
+<td>{{ source.verified_at.strftime('%d %b %Y') if source else '—' }}</td><td>{{ item.status if item else 'Not queued' }}</td>
+</tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

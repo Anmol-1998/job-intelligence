@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: job_intelligence
+      POSTGRES_USER: job_intelligence
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:54329:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U job_intelligence"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - job_intelligence_pgdata:/var/lib/postgresql/data
+
+  postgres-test:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: job_intelligence_test
+      POSTGRES_USER: job_intelligence
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:-test-local-only}
+    ports:
+      - "127.0.0.1:54330:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U job_intelligence -d job_intelligence_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    tmpfs:
+      - /var/lib/postgresql/data
+
+volumes:
+  job_intelligence_pgdata:

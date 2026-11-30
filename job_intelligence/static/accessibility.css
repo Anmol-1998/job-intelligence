@@ -1,0 +1,6 @@
+.skip-link{position:fixed;left:1rem;top:-5rem;z-index:2000;background:#fff;color:#172033;padding:.75rem 1rem;border:2px solid #445ad7;border-radius:.5rem}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid #f59e0b!important;outline-offset:2px!important}
+.status-QUEUED{background:#4f6ef7}.status-SUCCEEDED{background:#16a06f}.status-FAILED{background:#e5484d}
+summary.btn{list-style:none}summary.btn::-webkit-details-marker{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

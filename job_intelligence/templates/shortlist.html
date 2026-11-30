@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Review priorities · Job Intelligence{% endblock %}{% block content %}
+<h1 class="page-title">Backend review priorities</h1>
+<p class="text-secondary">Up to 8 distinct roles, at most 2 per employer. Official-page checks within 24 hours plus description-based backend screening. These are review priorities, not promises of interview fit.</p>
+<div class="row g-3">{% for item in rows %}{% set job = item.job %}{% set assessment = item.assessment %}
+<div class="col-xl-6"><div class="card h-100"><div class="card-body">
+<a class="h5 text-decoration-none" href="/ui/jobs/{{ job.id }}">{{ job.title }}</a>
+<div class="text-secondary">{{ item.company_name }} · {{ job.location_text }}</div>
+<p class="small mt-3">Posting freshness: {{ assessment.freshness }}<br>First discovered: {{ job.first_seen_at.strftime('%d %b %Y') }}</p>
+<p>{{ assessment.reason }}</p>
+<dl class="small"><dt>Engineering match</dt><dd>{{ assessment.engineering_match }}</dd>
+<dt>Stack match</dt><dd>{{ assessment.stack_match }}</dd><dt>Transition value</dt><dd>{{ assessment.transition_value }}</dd>
+<dt>Opportunity quality</dt><dd>{{ assessment.opportunity_quality }}</dd><dt>Interview probability</dt><dd>{{ assessment.interview_probability }}</dd></dl>
+{% for gap in assessment.gaps %}<p class="small">{{ gap.severity }} · {{ gap.reason }}</p>{% endfor %}
+<p class="small">{{ assessment.guidance }}</p>
+<a class="btn btn-sm btn-primary" href="{{ job.canonical_url }}" target="_blank" rel="noopener">Official job</a>
+<a class="btn btn-sm btn-outline-secondary" href="/ui/jobs/{{ job.id }}">Review evidence</a>
+</div></div></div>{% else %}<div class="col"><div class="card card-body">No roles currently meet the evidence and relevance gates. Inspect discovery coverage and job evidence for missing descriptions or expired verification.</div></div>{% endfor %}</div>
+{% endblock %}

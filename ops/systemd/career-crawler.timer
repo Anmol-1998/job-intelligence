@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the complete career crawl, verification, and export workflow every 30 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=30min
+AccuracySec=1min
+Persistent=true
+Unit=career-crawler.service
+
+[Install]
+WantedBy=timers.target
