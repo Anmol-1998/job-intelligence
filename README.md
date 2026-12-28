@@ -4,6 +4,8 @@ Local, authenticated PostgreSQL-backed source of truth for job discovery and app
 
 Start with the [documentation index](docs/README.md). It links the API/automation guide, private web-client guide, engineering reference, operations runbook, and compact AI-agent entry path.
 
+**Working on the code?** Start with [find your way](docs/FIND-YOUR-WAY.md), and use [find out what went wrong](docs/DEBUGGING.md) when something breaks. AI coding tools read [AGENTS.md](AGENTS.md).
+
 ## Local setup
 
 ```bash

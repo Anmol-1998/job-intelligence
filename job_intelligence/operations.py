@@ -1,4 +1,5 @@
 import argparse
+import logging
 import socket
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -13,6 +14,7 @@ from job_intelligence.db import SessionLocal
 
 
 UNLIMITED_COMPANIES = 0
+logger = logging.getLogger("job_intelligence.operations")
 
 
 def enqueue_daily_run(*, requested_by_user_id: uuid.UUID | None, max_companies: int) -> uuid.UUID:
@@ -98,6 +100,7 @@ async def work_one(worker_id: str | None = None) -> bool:
             job = db.get(models.OperationJob, job_id); job.status = "SUCCEEDED"
             job.finished_at, job.result_json = datetime.now(timezone.utc), result or {}; db.commit()
     except Exception as exc:
+        logger.exception("operation %s failed", job_id)
         with SessionLocal() as db:
             job = db.get(models.OperationJob, job_id); job.status = "FAILED"
             job.finished_at, job.error_message = datetime.now(timezone.utc), str(exc)[:2000]; db.commit()

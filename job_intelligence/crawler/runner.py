@@ -121,7 +121,10 @@ class CrawlRunner:
         except RateLimited as exc: return self._fail(attempt_id, item_id, worker_id, "RATE_LIMITED", str(exc), 1, adapter.metrics)
         except RetryableAdapterError as exc: return self._fail(attempt_id, item_id, worker_id, "RETRYABLE_SOURCE_FAILURE", str(exc), 1, adapter.metrics)
         except (AdapterError, httpx.HTTPError) as exc: return self._fail(attempt_id, item_id, worker_id, "SOURCE_OR_PARSE_FAILURE", str(exc), 24, adapter.metrics)
-        except Exception as exc: return self._fail(attempt_id, item_id, worker_id, "INTERNAL_FAILURE", str(exc), 1, adapter.metrics)
+        except Exception as exc:
+            logger.exception("unexpected crawl failure", extra={"crawl_run_id": run_id, "queue_item_id": item_id,
+                "ats_provider": provider, "tenant": tenant, "event": "company_failed"})
+            return self._fail(attempt_id, item_id, worker_id, "INTERNAL_FAILURE", str(exc), 1, adapter.metrics)
 
     def _fail(self, attempt_id, item_id, worker_id, failure_class, message, retry_hours=24,
               metrics: AdapterMetrics | None = None):

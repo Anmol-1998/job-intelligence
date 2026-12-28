@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_prefix="JOB_INTELLIGENCE_", extra="ignore")
 
     database_url: str = "postgresql+psycopg://job_intelligence:local-development-only@127.0.0.1:54329/job_intelligence"
+    log_sql: bool = False
     api_token: str = ""
     ui_session_secret: str = ""
     ui_session_hours: int = 12

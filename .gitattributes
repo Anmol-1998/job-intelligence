@@ -1,0 +1,2 @@
+# Lets "git log -L :name:file" and git diff find Python functions.
+*.py diff=python

@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Web app",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "job_intelligence",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Tests in this file",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["${file}", "-v"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "JOB_INTELLIGENCE_DATABASE_URL": "postgresql+psycopg://job_intelligence:test-local-only@127.0.0.1:54330/job_intelligence_test"
+      }
+    }
+  ]
+}

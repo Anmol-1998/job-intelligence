@@ -10,7 +10,10 @@ class Base(DeclarativeBase):
     pass
 
 
-engine = create_engine(get_settings().database_url, pool_pre_ping=True)
+settings = get_settings()
+# With log_sql every query is written to the log, but never the values sent with it.
+engine = create_engine(settings.database_url, pool_pre_ping=True, echo=settings.log_sql,
+    hide_parameters=settings.log_sql)
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 
 
